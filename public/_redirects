@@ -1,0 +1,12 @@
+# Permanent aliases → About
+/leadership  /about  301
+/mission     /about  301
+/vision      /about  301
+/company     /about  301
+/news        /news-events  301
+
+# Explicit 404 document
+/404  /404.html  404
+
+# SPA fallback (existing static files like /about/index.html win first)
+/*    /index.html   200

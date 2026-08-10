@@ -1,0 +1,15 @@
+# Apache SPA + SEO redirects
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Permanent aliases → About
+  RewriteRule ^(leadership|mission|vision|company)/?$ /about [R=301,L]
+  RewriteRule ^news/?$ /news-events [R=301,L]
+
+  # Prefer real files / directories (prerendered route HTML)
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

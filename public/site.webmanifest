@@ -1,0 +1,23 @@
+{
+  "name": "AVANTCORE Technologies",
+  "short_name": "AVANTCORE",
+  "description": "Enterprise software and IT consulting — ERP, CRM, HCM, BI, GIS, and cloud solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1c33",
+  "theme_color": "#0f1c33",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/images/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
