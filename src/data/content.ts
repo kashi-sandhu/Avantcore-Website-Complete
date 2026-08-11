@@ -12,7 +12,7 @@ export const company = {
   support: 'support@avantcoretech.com',
   sales: 'sales@avantcoretech.com',
   /** Contact form submissions are delivered here */
-  formInbox: 'yamin.virk@gmail.com',
+  formInbox: 'info@avantcoretech.com',
   phones: ['+44 7429 688461', '+92 3214444146'],
   whatsapp: '923214444146',
   logo: img('logo-avantcore-white.png'),
@@ -117,21 +117,21 @@ export const nav = [
 
 export const heroSlides = [
   {
-    title: 'Sales And Distribution Management',
-    subtitle: 'The system allows you to create sales, manage distribution operations',
-    description:
-      'Manage distribution operations effectively with delivery, receiving, and fulfillment.',
-    buttonText: 'Learn More',
-    backgroundImage: img('banners/hero-sales-distribution.jpg'),
-    link: '/products',
-  },
-  {
     title: 'HRMS Payroll And Compliance',
     subtitle: 'Complete HR management solution',
     description:
       'Manage organisation employees HR and payroll, performance management, task assignments and recruitment.',
     buttonText: 'Explore HRMS',
-    backgroundImage: img('banners/hero-hrms.jpg'),
+    backgroundImage: img('hrms.jpg'),
+    link: '/products',
+  },
+  {
+    title: 'Sales And Distribution Management',
+    subtitle: 'The system allows you to create sales, manage distribution operations',
+    description:
+      'Manage distribution operations effectively with delivery, receiving, and fulfillment.',
+    buttonText: 'Learn More',
+    backgroundImage: img('saleanddistribution.jpg'),
     link: '/products',
   },
   {
@@ -140,7 +140,7 @@ export const heroSlides = [
     description:
       'The solution allows you to manage orders from customers/suppliers, including tracking order status and inventory levels.',
     buttonText: 'View Features',
-    backgroundImage: img('banners/hero-inventory.jpg'),
+    backgroundImage: img('banners/hero-inventory-hq.jpg'),
     link: '/products',
   },
 ]
@@ -163,32 +163,37 @@ export const aboutMissionImage = img('about/mission.jpg')
 
 export const solutions = [
   {
-    title: 'Enterprise Resource Planning (ERP)',
-    desc: 'Cutting-edge ERP solutions to streamline operations, boost productivity, and drive growth.',
+    label: 'ERP',
+    title: 'Enterprise Resource Planning',
+    desc: 'Streamline operations, boost productivity, and drive growth.',
     link: '/products',
     image: img('Enterprise Resource Planning (ERP).jpg'),
   },
   {
-    title: 'Geographic Information System (GIS)',
-    desc: 'Advanced GIS solutions to harness the power of spatial data for informed decision-making.',
+    label: 'GIS',
+    title: 'Geographic Information System',
+    desc: 'Harness spatial data for clearer, faster decisions.',
     link: '/products',
     image: img('geographic information system (GIS).jpg'),
   },
   {
-    title: 'Business Intelligence (BI) and Analytics',
-    desc: 'State-of-the-art BI and Analytics solutions to convert your data into strategic insights.',
+    label: 'BI',
+    title: 'Business Intelligence & Analytics',
+    desc: 'Turn raw data into strategic, actionable insight.',
     link: '/products',
     image: img('Business Intelligence (BI) and Analytics_.jpg'),
   },
   {
+    label: 'CRM',
     title: 'Customer Relationship Management',
-    desc: 'Custom CRM solutions to streamline and optimize your customer interactions and sales.',
+    desc: 'Optimize customer interactions and sales pipelines.',
     link: '/products',
     image: img('Customer Relationship Management.jpg'),
   },
   {
-    title: 'Human Capital Management (HCM)',
-    desc: 'Innovative HCM solutions to optimize workforce management and enhance performance.',
+    label: 'HCM',
+    title: 'Human Capital Management',
+    desc: 'Improve workforce management and performance.',
     link: '/products',
     image: img('Human Capital Management (HCM).jpg'),
   },
@@ -545,6 +550,12 @@ export const testimonials = [
 
 export const team = [
   {
+    name: 'Ahmad Shahzad',
+    title: 'Chairman',
+    img: img('newsandevents/ahmad_shahzad.jpg'),
+    linkedin: 'https://www.linkedin.com/in/ahmad-shahzad-cheema-2a696011/',
+  },
+  {
     name: 'Yamin Virk',
     title: 'Founder & CEO',
     img: img('newsandevents/yamin_virk.jpg'),
@@ -558,17 +569,16 @@ export const team = [
       'https://www.linkedin.com/in/matharsaeed?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app&original_referer=',
   },
   {
-    name: 'Babar Azeem Khan',
-    title: 'Senior Developer',
-    img: img('newsandevents/babar.jpg'),
-    linkedin:
-      'https://www.linkedin.com/in/babar-azeem-a28b15176?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
-  },
-  {
     name: 'Rana Rizwan Sarwar',
     title: 'Senior Executive',
     img: img('rana rizwan sarwar .jpg'),
     linkedin: 'https://www.linkedin.com/in/rana-rizwan-sarwar-55092670',
+  },
+  {
+    name: 'Sajawal Nazir',
+    title: 'Senior Developer',
+    img: img('newsandevents/sajawal_nazir.jpg'),
+    linkedin: 'https://www.linkedin.com/in/sajawal-nazir-m-nazir-1624212ab/',
   },
 ]
 

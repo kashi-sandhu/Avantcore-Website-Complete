@@ -245,18 +245,22 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="footer-contact">
           <h3>Contact</h3>
           {company.addresses.map((a) => (
             <p key={a.label} style={{ marginBottom: '0.75rem' }}>
-              <strong style={{ display: 'block', marginBottom: '0.2rem' }}>{a.label}</strong>
+              <strong style={{ display: 'block', marginBottom: '0.2rem', color: '#fff' }}>{a.label}</strong>
               {a.lines}
             </p>
           ))}
           {company.phones.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}>
+              <a href={`tel:${p.replace(/[^\d+]/g, '')}`}>{p}</a>
+            </p>
           ))}
-          <p>{company.email}</p>
+          <p>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+          </p>
         </div>
       </div>
     </footer>

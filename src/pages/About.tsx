@@ -16,7 +16,7 @@ export default function About() {
     <>
       <PageHero
         title="About"
-        accent="AvantCore"
+        accent="AVANTCORE"
         subtitle="Shaping the future of enterprise technology through innovation, excellence, and partnership"
         image={pageBanners.about}
       />

@@ -51,19 +51,17 @@ export default function Home() {
         </div>
         <div className="hero-content">
           <div className="hero-text" key={slide}>
-            <p className="eyebrow" style={{ color: 'var(--amber)', marginBottom: '0.65rem' }}>
-              Enterprise Software &amp; IT Consulting
-            </p>
-            <h1 className="hero-brand-title">AVANTCORE Technologies</h1>
-            <p className="hero-tagline">Driving Innovation, Delivering Excellence</p>
-            <h2 className="hero-slide-title">{current.title}</h2>
+            <p className="hero-subtitle">{current.subtitle}</p>
+            <h1 className="hero-title">{current.title}</h1>
             <p className="hero-desc">{current.description}</p>
             <div className="hero-actions">
               <Link to={current.link} className="btn btn-amber">
                 {current.buttonText}
+                <span aria-hidden="true">→</span>
               </Link>
               <Link to="/contact" className="btn btn-ghost">
                 Partner With Us
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -97,8 +95,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-mist">
-        <div className="container">
+      <section className="section section-mist solutions-section">
+        <div className="container-wide">
           <Reveal className="section-head center">
             <span className="eyebrow">Business Solutions</span>
             <h2>Comprehensive technology solutions for enterprise growth</h2>
@@ -106,12 +104,17 @@ export default function Home() {
           </Reveal>
           <div className="offer-grid solutions">
             {solutions.map((item) => (
-              <Reveal key={item.title}>
+              <Reveal key={item.label}>
                 <Link to={item.link} className="offer-item">
-                  <img src={item.image} alt={item.title} />
+                  <img src={item.image} alt={item.title} loading="lazy" />
                   <div className="offer-body">
+                    <span className="offer-label">{item.label}</span>
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
+                    <span className="offer-cta">
+                      Explore
+                      <span aria-hidden="true">→</span>
+                    </span>
                   </div>
                 </Link>
               </Reveal>

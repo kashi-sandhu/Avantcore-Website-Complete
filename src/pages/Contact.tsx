@@ -145,36 +145,91 @@ export default function Contact() {
     setErrors({})
     setSent(false)
 
+    const payload = {
+      name: form.fullName.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim() || 'Not provided',
+      service: form.service,
+      message: form.message.trim(),
+      botcheck: '',
+    }
+
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${company.formInbox}`, {
+      // Production (Apache): PHP mailer → info@avantcoretech.com
+      // Local Vite: PHP is not executed, so we fall back to FormSubmit.
+      const serverRes = await fetch('/api/contact.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: form.fullName.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim() || 'Not provided',
-          service: form.service,
-          message: form.message.trim(),
-          _subject: `AVANTCORE Contact — ${form.service}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: JSON.stringify(payload),
       })
 
-      const data = (await res.json().catch(() => null)) as { success?: string | boolean; message?: string } | null
-      if (!res.ok || data?.success === 'false' || data?.success === false) {
-        throw new Error(data?.message || 'Unable to send message right now.')
+      const serverType = serverRes.headers.get('content-type') || ''
+      if (serverType.includes('application/json')) {
+        const serverData = (await serverRes.json()) as { success?: boolean; message?: string }
+        if (serverData.success) {
+          setSent(true)
+          setForm(initial)
+          setErrors({})
+          return
+        }
+        // Real API responded — do not fall back to FormSubmit
+        if (typeof serverData.success === 'boolean') {
+          throw new Error(serverData.message || 'Unable to send message right now.')
+        }
+      }
+
+      // Fallback for local development (FormSubmit)
+      const formData = new FormData()
+      formData.append('name', payload.name)
+      formData.append('email', payload.email)
+      formData.append('_replyto', payload.email)
+      formData.append('phone', payload.phone)
+      formData.append('service', payload.service)
+      formData.append('message', payload.message)
+      formData.append('_subject', `AVANTCORE Contact — ${payload.service}`)
+      formData.append('_template', 'table')
+      formData.append('_captcha', 'false')
+      formData.append('_honey', '')
+      formData.append('_url', 'https://avantcoretech.com/contact')
+
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(company.formInbox)}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      })
+
+      const data = (await res.json().catch(() => null)) as {
+        success?: string | boolean
+        message?: string
+      } | null
+
+      const ok = data?.success === true || data?.success === 'true'
+      const apiMessage = (data?.message || '').trim()
+      const needsActivation = /activat/i.test(apiMessage)
+
+      if (needsActivation) {
+        setErrors({
+          submit: `Form activation required: check ${company.formInbox} (and spam) for the FormSubmit “Activate Form” link, click it once, then submit again.`,
+        })
+        return
+      }
+
+      if (!res.ok || !ok) {
+        throw new Error(apiMessage || 'Unable to send message right now.')
       }
 
       setSent(true)
       setForm(initial)
       setErrors({})
-    } catch {
+    } catch (err) {
+      const detail = err instanceof Error && err.message ? err.message : ''
       setErrors({
-        submit: 'Message could not be sent. Please try again or email us directly.',
+        submit: detail
+          ? `${detail} You can also email us at ${company.formInbox}.`
+          : `Message could not be sent. Please email us at ${company.formInbox}.`,
       })
     } finally {
       setSending(false)
@@ -317,7 +372,7 @@ export default function Contact() {
                   <button type="submit" className="btn btn-amber" disabled={sending}>
                     {sending ? 'Sending...' : 'Send Message'}
                   </button>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.85rem', margin: 0 }}>
+                  <p style={{ color: 'var(--muted)', fontSize: 'var(--fs-sm)', margin: 0 }}>
                     By submitting, you agree to our Privacy Policy and Terms of Service
                   </p>
                 </div>

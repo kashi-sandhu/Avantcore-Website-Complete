@@ -14,16 +14,9 @@ export default function NewsEvents() {
   const [filter, setFilter] = useState<NewsCategory>('all')
   const [lightbox, setLightbox] = useState<number | null>(null)
 
-  const featured = newsEvents.filter((n) => n.category === 'featured')
-  const primary = featured[0]
-  const secondary = featured[1]
+  const featured = newsEvents.find((n) => n.category === 'featured')
   const visible = filter === 'all' ? newsEvents : newsEvents.filter((n) => n.category === filter)
   const active = lightbox !== null ? newsEvents[lightbox] : null
-
-  const openItem = (id: number) => {
-    const idx = newsEvents.findIndex((n) => n.id === id)
-    if (idx >= 0) setLightbox(idx)
-  }
 
   useEffect(() => {
     if (lightbox === null) return
@@ -50,60 +43,35 @@ export default function NewsEvents() {
       <PageHero
         title="News &"
         accent="Events"
-        subtitle="Moments that define our culture, celebrations, and milestones."
+        subtitle="Stay updated with our latest news, events, and company celebrations."
         image={pageBanners.news}
       />
 
-      {primary ? (
-        <section className="section news-spotlight">
+      {featured ? (
+        <section className="section news-featured-section">
           <div className="container">
-            <div className="news-spotlight-grid">
-              <Reveal className="news-spotlight-copy">
-                <span className="eyebrow">Spotlight</span>
-                <h2>Inside AVANTCORE</h2>
-                <p>
-                  A look at the people, celebrations, and milestones behind our enterprise teams in
-                  the UK and Pakistan.
-                </p>
-                <div className="news-spotlight-meta">
-                  <span>{newsEvents.length} moments</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Team · Culture · Growth</span>
+            <Reveal className="section-head">
+              <span className="eyebrow">Spotlight</span>
+              <h2>Featured Moment</h2>
+              <p>A highlight from AVANTCORE Technologies.</p>
+            </Reveal>
+            <Reveal>
+              <button
+                type="button"
+                className="news-featured"
+                onClick={() => setLightbox(newsEvents.findIndex((n) => n.id === featured.id))}
+              >
+                <picture>
+                  <source srcSet={featured.webp} type="image/webp" />
+                  <img src={featured.src} alt={featured.title} />
+                </picture>
+                <div className="news-featured-veil">
+                  <span className="news-chip">Featured</span>
+                  <h3>{featured.title}</h3>
+                  <p>{featured.location}</p>
                 </div>
-              </Reveal>
-
-              <Reveal className="news-spotlight-media">
-                <button type="button" className="news-hero-shot" onClick={() => openItem(primary.id)}>
-                  <picture>
-                    <source srcSet={primary.webp} type="image/webp" />
-                    <img src={primary.src} alt={primary.title} />
-                  </picture>
-                  <span className="news-hero-shot-label">
-                    <span className="news-chip">Featured</span>
-                    <strong>{primary.title}</strong>
-                    <em>{primary.location}</em>
-                  </span>
-                </button>
-
-                {secondary ? (
-                  <button
-                    type="button"
-                    className="news-hero-shot is-secondary"
-                    onClick={() => openItem(secondary.id)}
-                  >
-                    <picture>
-                      <source srcSet={secondary.webp} type="image/webp" />
-                      <img src={secondary.src} alt={secondary.title} />
-                    </picture>
-                    <span className="news-hero-shot-label">
-                      <span className="news-chip">Featured</span>
-                      <strong>{secondary.title}</strong>
-                      <em>{secondary.location}</em>
-                    </span>
-                  </button>
-                ) : null}
-              </Reveal>
-            </div>
+              </button>
+            </Reveal>
           </div>
         </section>
       ) : null}
@@ -113,7 +81,7 @@ export default function NewsEvents() {
           <Reveal className="section-head center">
             <span className="eyebrow">Gallery</span>
             <h2>Our Moments</h2>
-            <p>Filter the collection, then open any image fullscreen.</p>
+            <p>Click any image to view full screen. Use arrow keys or buttons to browse.</p>
           </Reveal>
 
           <div className="news-filters" role="tablist" aria-label="News categories">
@@ -131,50 +99,44 @@ export default function NewsEvents() {
             ))}
           </div>
 
-          <div className="news-bento">
-            {visible.map((item, i) => {
-              const size =
-                i % 7 === 0 ? 'is-wide' : i % 5 === 0 ? 'is-tall' : i % 11 === 0 ? 'is-large' : ''
-              return (
-                <Reveal key={item.id} className={`news-bento-item ${size}`.trim()}>
-                  <button
-                    type="button"
-                    className="news-tile"
-                    onClick={() => openItem(item.id)}
-                    aria-label={`Open ${item.title}`}
-                  >
-                    <picture>
-                      <source srcSet={item.webp} type="image/webp" />
-                      <img src={item.src} alt={item.title} loading="lazy" />
-                    </picture>
-                    <span className="news-tile-veil">
-                      <span className="news-chip">
-                        {categoryLabel[item.category as Exclude<NewsCategory, 'all'>] || item.category}
-                      </span>
-                      <strong>{item.title}</strong>
-                      <em>{item.location}</em>
+          <div className="news-grid">
+            {visible.map((item) => (
+              <Reveal key={item.id}>
+                <button
+                  type="button"
+                  className="news-tile"
+                  onClick={() => setLightbox(newsEvents.findIndex((n) => n.id === item.id))}
+                  aria-label={`Open ${item.title}`}
+                >
+                  <picture>
+                    <source srcSet={item.webp} type="image/webp" />
+                    <img src={item.src} alt={item.title} loading="lazy" />
+                  </picture>
+                  <span className="news-tile-veil">
+                    <span className="news-chip">
+                      {categoryLabel[item.category as Exclude<NewsCategory, 'all'>] || item.category}
                     </span>
-                  </button>
-                </Reveal>
-              )
-            })}
+                    <strong>{item.title}</strong>
+                    <em>{item.location}</em>
+                  </span>
+                </button>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section news-cta-section">
-        <div className="container">
-          <Reveal className="news-cta-band">
-            <div>
-              <span className="eyebrow">Connect</span>
-              <h2>Be part of the next chapter</h2>
-              <p>Partnerships, careers, and enterprise delivery — let’s build what comes next.</p>
-            </div>
-            <div className="news-cta-actions">
+      <section className="section">
+        <div className="container news-cta">
+          <Reveal>
+            <span className="eyebrow">Connect</span>
+            <h2>Want to be part of the story?</h2>
+            <p>Talk to our team about partnerships, careers, or your next enterprise project.</p>
+            <div className="hero-actions" style={{ justifyContent: 'center' }}>
               <Link to="/contact" className="btn btn-amber">
                 Get in Touch
               </Link>
-              <Link to="/career" className="btn btn-ghost">
+              <Link to="/career" className="btn btn-dark">
                 View Careers
               </Link>
             </div>
@@ -217,7 +179,7 @@ export default function NewsEvents() {
           </button>
           <div className="news-lb-stage" onClick={(e) => e.stopPropagation()}>
             <p className="news-lb-count">
-              {String(lightbox + 1).padStart(2, '0')} / {String(newsEvents.length).padStart(2, '0')}
+              {lightbox + 1} / {newsEvents.length}
             </p>
             <picture>
               <source srcSet={active.webp} type="image/webp" />
